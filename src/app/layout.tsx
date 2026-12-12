@@ -21,9 +21,6 @@ export const metadata: Metadata = {
     siteName: "NEXUS GLOBAL",
     type: "website",
   },
-  verification: {
-              google: "google141aae1d9a29604d.html"
-              },
 };
 
 export default function RootLayout({
@@ -33,6 +30,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="scroll-smooth">
+      <head>
+        <meta name="google-site-verification" content="zmEdQmOfwbdPFBVFuZnT83Tajr9GsTSmzmCi0aVAcBw" />
+      </head>
       <body
         className={`${inter.className} flex min-h-screen flex-col overflow-x-hidden bg-white text-zinc-900 antialiased dark:bg-zinc-950 dark:text-zinc-100`}
       >
