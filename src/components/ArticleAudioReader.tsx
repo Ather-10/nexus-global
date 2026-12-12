@@ -7,6 +7,8 @@ interface ArticleAudioReaderProps {
   paragraphs?: string[];
   content?: string[];
   text?: string;
+  fontSize?: "sm" | "base" | "lg";
+  onFontSizeChange?: (scale: "sm" | "base" | "lg") => void;
   onFontScaleChange?: (scale: "sm" | "base" | "lg") => void;
 }
 
@@ -15,12 +17,18 @@ export default function ArticleAudioReader({
   paragraphs,
   content,
   text,
+  fontSize = "base",
+  onFontSizeChange,
   onFontScaleChange,
 }: ArticleAudioReaderProps) {
   const [status, setStatus] = useState<"idle" | "playing" | "paused">("idle");
   const [rate, setRate] = useState<number>(1);
-  const [fontSize, setFontSize] = useState<"sm" | "base" | "lg">("base");
+  const [localFontSize, setLocalFontSize] = useState<"sm" | "base" | "lg">(
+    fontSize
+  );
   const [copied, setCopied] = useState<boolean>(false);
+
+  const activeFontSize = onFontSizeChange ? fontSize : localFontSize;
 
   const queueRef = useRef<string[]>([]);
   const indexRef = useRef<number>(0);
@@ -132,7 +140,8 @@ export default function ArticleAudioReader({
   };
 
   const updateFont = (size: "sm" | "base" | "lg") => {
-    setFontSize(size);
+    setLocalFontSize(size);
+    onFontSizeChange?.(size);
     onFontScaleChange?.(size);
   };
 
@@ -196,7 +205,7 @@ export default function ArticleAudioReader({
             type="button"
             onClick={() => updateFont(sz)}
             className={`px-2 py-1.5 text-xs font-bold ${
-              fontSize === sz
+              activeFontSize === sz
                 ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900"
                 : "text-zinc-600 dark:text-zinc-300"
             }`}
