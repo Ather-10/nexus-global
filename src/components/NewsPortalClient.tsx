@@ -1,17 +1,25 @@
 "use client";
 
-import { useMemo, useSyncExternalStore } from "react";
+import { useState, useEffect, useMemo, useSyncExternalStore } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useSearchParams, useRouter } from "next/navigation";
 import type { Article } from "@/data/articles";
 
-const MARKET_PULSE = [
-  { symbol: "S&P 500", value: "6,142.80", change: "+0.84%", up: true },
-  { symbol: "NASDAQ", value: "20,418.15", change: "+1.12%", up: true },
-  { symbol: "FTSE 100", value: "8,490.30", change: "-0.21%", up: false },
-  { symbol: "NIKKEI 225", value: "39,810.50", change: "+1.45%", up: true },
-  { symbol: "BRENT", value: "$74.20", change: "-0.65%", up: false },
+interface MarketItem {
+  symbol: string;
+  query: string;
+  value: string;
+  change: string;
+  up: boolean;
+}
+
+const DEFAULT_MARKET_PULSE: MarketItem[] = [
+  { symbol: "S&P 500", query: "SPY", value: "6,142.80", change: "+0.84%", up: true },
+  { symbol: "NASDAQ", query: "QQQ", value: "20,418.15", change: "+1.12%", up: true },
+  { symbol: "DOW 30", query: "DIA", value: "44,290.30", change: "+0.41%", up: true },
+  { symbol: "GOLD", query: "GLD", value: "$2,685.40", change: "+0.42%", up: true },
+  { symbol: "BRENT", query: "USO", value: "$74.20", change: "-0.65%", up: false },
 ];
 
 const COVERAGE_DESKS = [
@@ -72,11 +80,70 @@ export default function NewsPortalClient({
   const selectedRegion = searchParams.get("region") || "All Regions";
   const searchQuery = searchParams.get("q") || "";
 
+  const [marketPulse, setMarketPulse] = useState<MarketItem[]>(DEFAULT_MARKET_PULSE);
+  const [isLiveMarket, setIsLiveMarket] = useState<boolean>(false);
+
   const bookmarkedSlugs = useSyncExternalStore(
     subscribeBookmarks,
     getBookmarksSnapshot,
     getServerSnapshot
   );
+
+  useEffect(() => {
+    let active = true;
+    const apiKey = process.env.NEXT_PUBLIC_FINNHUB_KEY;
+
+    if (!apiKey) return;
+
+    async function fetchLiveMarkets() {
+      try {
+        const tracked = [
+          { symbol: "S&P 500", query: "SPY", prefix: "" },
+          { symbol: "NASDAQ", query: "QQQ", prefix: "" },
+          { symbol: "DOW 30", query: "DIA", prefix: "" },
+          { symbol: "GOLD", query: "GLD", prefix: "$" },
+          { symbol: "BRENT", query: "USO", prefix: "$" },
+        ];
+
+        const results = await Promise.all(
+          tracked.map(async (item) => {
+            const res = await fetch(
+              `https://finnhub.io/api/v1/quote?symbol=${item.query}&token=${apiKey}`
+            );
+            const data = await res.json();
+            if (!data || typeof data.c !== "number" || data.c === 0) return null;
+
+            const pct = Number(data.dp || 0);
+            return {
+              symbol: item.symbol,
+              query: item.query,
+              value: `${item.prefix}${data.c.toLocaleString("en-US", {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2,
+              })}`,
+              change: `${pct >= 0 ? "+" : ""}${pct.toFixed(2)}%`,
+              up: pct >= 0,
+            };
+          })
+        );
+
+        const valid = results.filter((r): r is MarketItem => r !== null);
+        if (active && valid.length > 0) {
+          setMarketPulse(valid);
+          setIsLiveMarket(true);
+        }
+      } catch {
+        // Keep fallback market values silently if offline or rate-limited
+      }
+    }
+
+    fetchLiveMarkets();
+    const interval = setInterval(fetchLiveMarkets, 60000);
+    return () => {
+      active = false;
+      clearInterval(interval);
+    };
+  }, []);
 
   const toggleBookmark = (e: React.MouseEvent, slug: string) => {
     e.preventDefault();
@@ -136,14 +203,19 @@ export default function NewsPortalClient({
 
   return (
     <div className="w-full">
-      {/* Compact Global Market Pulse Strip */}
+      {/* Live Auto-Updating Global Market Pulse Strip */}
       <div className="border-b border-zinc-200 bg-zinc-50/90 py-1.5 text-[11px] dark:border-zinc-800/80 dark:bg-zinc-900/50">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 overflow-x-auto px-3 sm:px-6">
           <div className="flex items-center gap-4 whitespace-nowrap">
-            <span className="font-extrabold uppercase tracking-wider text-zinc-500">
+            <span className="inline-flex items-center gap-1.5 font-extrabold uppercase tracking-wider text-zinc-500">
+              <span
+                className={`h-1.5 w-1.5 rounded-full ${
+                  isLiveMarket ? "animate-pulse bg-emerald-500" : "bg-zinc-400"
+                }`}
+              />
               Markets:
             </span>
-            {MARKET_PULSE.map((ticker) => (
+            {marketPulse.map((ticker) => (
               <div key={ticker.symbol} className="flex items-center gap-1">
                 <span className="font-bold text-zinc-800 dark:text-zinc-200">
                   {ticker.symbol}
@@ -160,7 +232,7 @@ export default function NewsPortalClient({
             ))}
           </div>
           <span className="hidden shrink-0 font-semibold text-zinc-400 lg:inline">
-            GLOBAL EDITION
+            {isLiveMarket ? "LIVE FEED • AUTO-UPDATING" : "GLOBAL EDITION"}
           </span>
         </div>
       </div>
@@ -217,7 +289,7 @@ export default function NewsPortalClient({
           </div>
         ) : (
           <>
-            {/* Section 1: Top Editorial Bento Grid (Lead Story + Secondary Dispatches) */}
+            {/* Section 1: Top Editorial Bento Grid */}
             <section className="mb-10 grid gap-5 sm:gap-6 lg:grid-cols-12">
               {featuredArticle && (
                 <Link
@@ -323,7 +395,7 @@ export default function NewsPortalClient({
               </div>
             </section>
 
-            {/* Section 2: Remaining Stories Grid (When 4+ Articles Exist) */}
+            {/* Section 2: Remaining Stories Grid */}
             {remainingArticles.length > 0 && (
               <section className="mb-10">
                 <div className="mb-4 flex items-center gap-3">
@@ -388,7 +460,7 @@ export default function NewsPortalClient({
               </section>
             )}
 
-            {/* Section 3: Trending Global Wire & Editorial Highlights */}
+            {/* Section 3: Trending Global Wire */}
             <section className="mb-10 rounded-2xl border border-zinc-200 bg-zinc-50/70 p-4 dark:border-zinc-800 dark:bg-zinc-900/40 sm:p-6">
               <div className="mb-4 flex items-center justify-between border-b border-zinc-200 pb-3 dark:border-zinc-800">
                 <div className="flex items-center gap-2">
