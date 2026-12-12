@@ -21,6 +21,9 @@ export const metadata: Metadata = {
     siteName: "NEXUS GLOBAL",
     type: "website",
   },
+  verification: {
+              google: "google141aae1d9a29604d.html"
+              },
 };
 
 export default function RootLayout({
