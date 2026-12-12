@@ -7,7 +7,7 @@ import SiteFooter from "@/components/SiteFooter";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://nexusglobal.news"),
+  metadataBase: new URL("https://nexus-global.chatherusman05.workers.dev"),
   title: {
     default: "NEXUS GLOBAL — Worldwide Breaking News, Tech, Markets & Analysis",
     template: "%s | NEXUS GLOBAL",
