@@ -4,7 +4,7 @@ import { ARTICLES } from "@/data/articles";
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://nexusglobal.news"; // Replace with your custom domain when live
+  const baseUrl = "https://nexus-global.chatherusman05.workers.dev"; // Replace with your custom domain when live
 
   const articleUrls = ARTICLES.map((article) => ({
     url: `${baseUrl}/news/${article.slug}`,

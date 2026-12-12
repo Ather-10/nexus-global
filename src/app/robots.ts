@@ -8,6 +8,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://nexusglobal.news/sitemap.xml",
+    sitemap: "https://nexus-global.chatherusman05.workers.dev/sitemap.xml",
   };
 }
