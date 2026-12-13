@@ -32,6 +32,7 @@ export default function RootLayout({
     <html lang="en" className="scroll-smooth">
       <head>
         <meta name="google-site-verification" content="zmEdQmOfwbdPFBVFuZnT83Tajr9GsTSmzmCi0aVAcBw" />
+        <meta name="msvalidate.01" content="5175F01267C8F9B62AD6E897B4ADFD2D" />
       </head>
       <body
         className={`${inter.className} flex min-h-screen flex-col overflow-x-hidden bg-white text-zinc-900 antialiased dark:bg-zinc-950 dark:text-zinc-100`}
