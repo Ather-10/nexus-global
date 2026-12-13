@@ -5,8 +5,25 @@ import { notFound } from "next/navigation";
 import { ARTICLES } from "@/data/articles";
 import ArticleBodyWithTools from "@/components/ArticleBodyWithTools";
 
+const BASE_URL = "https://nexus-global.chatherusman05.workers.dev";
+
 interface PageProps {
   params: Promise<{ slug: string }>;
+}
+
+function toAbsoluteUrl(pathOrUrl: string): string {
+  if (!pathOrUrl) return `${BASE_URL}/icon.svg`;
+  if (pathOrUrl.startsWith("http://") || pathOrUrl.startsWith("https://")) {
+    return pathOrUrl;
+  }
+  return `${BASE_URL}${pathOrUrl.startsWith("/") ? "" : "/"}${pathOrUrl}`;
+}
+
+function parseAuthors(authorString: string) {
+  return authorString
+    .split(/,|&|\band\b/i)
+    .map((name) => name.trim())
+    .filter(Boolean);
 }
 
 export async function generateStaticParams() {
@@ -20,16 +37,47 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const article = ARTICLES.find((a) => a.slug === slug);
   if (!article) return { title: "Article Not Found" };
 
+  const articleUrl = `${BASE_URL}/news/${article.slug}`;
+  const absoluteImage = toAbsoluteUrl(article.image);
+  const authors = parseAuthors(article.author);
+
   return {
     title: article.title,
     description: article.excerpt,
+    alternates: {
+      canonical: articleUrl,
+    },
+    robots: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
     openGraph: {
       title: article.title,
       description: article.excerpt,
+      url: articleUrl,
+      siteName: "NEXUS GLOBAL",
       type: "article",
-      publishedTime: article.publishedAt,
-      authors: [article.author],
-      images: [{ url: article.image }],
+      publishedTime: new Date(article.publishedAt).toISOString(),
+      modifiedTime: new Date(article.publishedAt).toISOString(),
+      section: article.category,
+      authors,
+      images: [
+        {
+          url: absoluteImage,
+          width: 1200,
+          height: 675,
+          alt: article.title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: article.title,
+      description: article.excerpt,
+      images: [absoluteImage],
     },
   };
 }
@@ -40,31 +88,84 @@ export default async function ArticlePage({ params }: PageProps) {
 
   if (!article) notFound();
 
-  const relatedArticles = ARTICLES.filter((a) => a.slug !== article.slug).slice(
-    0,
-    4
+  const sameCategory = ARTICLES.filter(
+    (a) => a.slug !== article.slug && a.category === article.category
   );
+  const otherArticles = ARTICLES.filter(
+    (a) => a.slug !== article.slug && a.category !== article.category
+  );
+  const relatedArticles = [...sameCategory, ...otherArticles].slice(0, 4);
 
-  const jsonLd = {
+  const articleUrl = `${BASE_URL}/news/${article.slug}`;
+  const absoluteImage = toAbsoluteUrl(article.image);
+  const isoPublished = new Date(article.publishedAt).toISOString();
+  const authors = parseAuthors(article.author);
+
+  const newsArticleJsonLd = {
     "@context": "https://schema.org",
     "@type": "NewsArticle",
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": articleUrl,
+    },
     headline: article.title,
     description: article.excerpt,
-    image: [article.image],
-    datePublished: article.publishedAt,
-    dateModified: article.publishedAt,
-    author: [{ "@type": "Person", name: article.author }],
+    image: [absoluteImage],
+    datePublished: isoPublished,
+    dateModified: isoPublished,
+    author: authors.map((name) => ({
+      "@type": "Person",
+      name,
+      url: BASE_URL,
+    })),
     publisher: {
       "@type": "Organization",
       name: "NEXUS GLOBAL",
+      url: BASE_URL,
+      logo: {
+        "@type": "ImageObject",
+        url: `${BASE_URL}/icon.svg`,
+      },
     },
+    articleSection: article.category,
+    inLanguage: "en",
+    isAccessibleForFree: true,
+  };
+
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: BASE_URL,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: article.category,
+        item: `${BASE_URL}/?category=${encodeURIComponent(article.category)}`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: article.title,
+        item: articleUrl,
+      },
+    ],
   };
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(newsArticleJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
       {/* Breadcrumb Navigation */}
@@ -111,7 +212,7 @@ export default async function ArticlePage({ params }: PageProps) {
               </span>{" "}
               • <span className="uppercase">{article.location}</span>
             </div>
-            <time dateTime={article.publishedAt}>
+            <time dateTime={isoPublished}>
               Published{" "}
               {new Date(article.publishedAt).toLocaleDateString("en-US", {
                 month: "long",
