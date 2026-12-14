@@ -85,6 +85,11 @@ export default function SiteFooter() {
                   Crawler Policy (Robots.txt)
                 </Link>
               </li>
+              <li>
+                <Link href="/about" className="hover:text-red-600">
+                  About NEXUS GLOBAL
+                </Link>
+              </li>
             </ul>
           </div>
         </div>
