@@ -1,0 +1,27 @@
+name: Ping IndexNow on Deploy
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "src/data/articles.ts"
+      - "src/app/**"
+
+jobs:
+  submit-indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Wait for Cloudflare Workers deployment
+        run: sleep 60
+
+      - name: Submit all sitemap URLs to IndexNow
+        run: npm run indexnow

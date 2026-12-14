@@ -26,6 +26,26 @@ function parseAuthors(authorString: string) {
     .filter(Boolean);
 }
 
+function extractFaqPairs(content: string[]) {
+  const pairs: { question: string; answer: string }[] = [];
+
+  for (let i = 0; i < content.length - 1; i++) {
+    const current = content[i].trim();
+    const next = content[i + 1].trim();
+
+    if (current.startsWith("Q:") && next.startsWith("A:")) {
+      const question = current.replace(/^Q:\s*/, "").trim();
+      const answer = next.replace(/^A:\s*/, "").trim();
+
+      if (question && answer) {
+        pairs.push({ question, answer });
+      }
+    }
+  }
+
+  return pairs;
+}
+
 export async function generateStaticParams() {
   return ARTICLES.map((article) => ({
     slug: article.slug,
@@ -100,6 +120,7 @@ export default async function ArticlePage({ params }: PageProps) {
   const absoluteImage = toAbsoluteUrl(article.image);
   const isoPublished = new Date(article.publishedAt).toISOString();
   const authors = parseAuthors(article.author);
+  const faqPairs = extractFaqPairs(article.content);
 
   const newsArticleJsonLd = {
     "@context": "https://schema.org",
@@ -116,7 +137,7 @@ export default async function ArticlePage({ params }: PageProps) {
     author: authors.map((name) => ({
       "@type": "Person",
       name,
-      url: BASE_URL,
+      url: `${BASE_URL}/about#masthead`,
     })),
     publisher: {
       "@type": "Organization",
@@ -157,6 +178,22 @@ export default async function ArticlePage({ params }: PageProps) {
     ],
   };
 
+  const faqJsonLd =
+    faqPairs.length > 0
+      ? {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faqPairs.map(({ question, answer }) => ({
+            "@type": "Question",
+            name: question,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: answer,
+            },
+          })),
+        }
+      : null;
+
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
       <script
@@ -167,6 +204,12 @@ export default async function ArticlePage({ params }: PageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
+      {faqJsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        />
+      )}
 
       {/* Breadcrumb Navigation */}
       <nav
@@ -207,9 +250,12 @@ export default async function ArticlePage({ params }: PageProps) {
           <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-y border-zinc-200 py-3 text-xs text-zinc-500 dark:border-zinc-800">
             <div>
               By{" "}
-              <span className="font-bold text-zinc-900 dark:text-zinc-100">
+              <Link
+                href="/about#masthead"
+                className="font-bold text-zinc-900 hover:text-red-600 dark:text-zinc-100"
+              >
                 {article.author}
-              </span>{" "}
+              </Link>{" "}
               • <span className="uppercase">{article.location}</span>
             </div>
             <time dateTime={isoPublished}>
@@ -234,7 +280,7 @@ export default async function ArticlePage({ params }: PageProps) {
             />
           </div>
 
-          {/* Interactive Audio Player, Wikipedia Fact Box & Body */}
+          {/* Interactive Audio Player, Report Dossier & Rich Body */}
           <ArticleBodyWithTools article={article} />
 
           {/* Bottom Back Link */}
@@ -299,10 +345,10 @@ export default async function ArticlePage({ params }: PageProps) {
                 Dubai, New York, and London—updated every day.
               </p>
               <Link
-                href="/"
+                href="/about"
                 className="mt-4 inline-block w-full rounded-lg bg-white py-2 text-center text-xs font-bold text-zinc-900 transition hover:bg-red-600 hover:text-white"
               >
-                Explore All Categories
+                Editorial Standards & Masthead
               </Link>
             </div>
           </div>
