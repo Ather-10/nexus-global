@@ -96,7 +96,10 @@ function HeaderControls() {
             Breaking
           </span>
           <div className="flex-1 overflow-hidden whitespace-nowrap">
-            <div className="animate-marquee gap-8">
+            <div
+                  className="animate-marquee gap-8 hover:[animation-play-state:paused]"
+                  style={{ animationDuration: `${Math.max(25, ARTICLES.length * 8.5)}s` }}
+                >
               {[...ARTICLES, ...ARTICLES].map((item, idx) => (
                 <Link
                   key={`${item.slug}-${idx}`}
