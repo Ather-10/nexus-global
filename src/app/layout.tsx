@@ -31,7 +31,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth">
       <head>
-        <meta name="google-site-verification" content="zmEdQmOfwbdPFBVFuZnT83Tajr9GsTSmzmCi0aVAcBw" />
+        <meta name="google-site-verification" content="Y7KchLvUnJPVpDAiFH1yfrILMlFEk1gBXgtXjrNlFuo" />
         <meta name="msvalidate.01" content="5175F01267C8F9B62AD6E897B4ADFD2D" />
       </head>
       <body
