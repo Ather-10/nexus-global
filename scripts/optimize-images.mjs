@@ -6,7 +6,7 @@ import sharp from "sharp";
 const TARGET_DIR = path.join(process.cwd(), "public", "images", "articles");
 const MAX_WIDTH = 1200; // Ideal width for news lead images & OpenGraph
 const WEBP_QUALITY = 80; // Good balance between visual clarity and small file size
-const DELETE_ORIGINAL = false; // Set to true if you want to remove original JPG/PNG after converting
+const DELETE_ORIGINAL = true; // Set to true if you want to remove original JPG/PNG after converting
 
 const SUPPORTED_EXTS = new Set([".jpg", ".jpeg", ".png", ".tiff", ".avif"]);
 
