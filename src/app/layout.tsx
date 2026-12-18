@@ -31,6 +31,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth">
       <head>
+        <link rel="alternate" type="application/rss+xml" title="NEXUS Global RSS Feed" href="/feed.xml" />
         <meta name="google-site-verification" content="Y7KchLvUnJPVpDAiFH1yfrILMlFEk1gBXgtXjrNlFuo" />
         <meta name="msvalidate.01" content="5175F01267C8F9B62AD6E897B4ADFD2D" />
       </head>
