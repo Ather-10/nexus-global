@@ -1,5 +1,5 @@
 import { ARTICLES } from "@/data/articles";
-
+export const dynamic = "force-static";
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || "https://nexus-global.chatherusman05.workers.dev";
 
