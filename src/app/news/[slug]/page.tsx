@@ -5,21 +5,22 @@ import { notFound } from "next/navigation";
 import { ARTICLES } from "@/data/articles";
 import ArticleBodyWithTools from "@/components/ArticleBodyWithTools";
 
-const BASE_URL = "https://nexus-global.chatherusman05.workers.dev";
+const BASE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL || "https://nexus-global.chatherusman05.workers.dev";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
-function toAbsoluteUrl(pathOrUrl: string): string {
-  if (!pathOrUrl) return `${BASE_URL}/icon.svg`;
+function toAbsoluteUrl(pathOrUrl?: string): string {
+  if (!pathOrUrl) return `${BASE_URL}/images/og-default.jpg`;
   if (pathOrUrl.startsWith("http://") || pathOrUrl.startsWith("https://")) {
     return pathOrUrl;
   }
   return `${BASE_URL}${pathOrUrl.startsWith("/") ? "" : "/"}${pathOrUrl}`;
 }
 
-function parseAuthors(authorString: string) {
+function parseAuthors(authorString: string): string[] {
   return authorString
     .split(/,|&|\band\b/i)
     .map((name) => name.trim())
@@ -46,7 +47,11 @@ function extractFaqPairs(content: string[]) {
   return pairs;
 }
 
-export async function generateStaticParams() {
+function safeJsonLd(data: Record<string, unknown>): string {
+  return JSON.stringify(data).replace(/</g, "\\u003c");
+}
+
+export function generateStaticParams() {
   return ARTICLES.map((article) => ({
     slug: article.slug,
   }));
@@ -55,33 +60,46 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const article = ARTICLES.find((a) => a.slug === slug);
-  if (!article) return { title: "Article Not Found" };
+
+  if (!article) {
+    return {
+      title: "Article Not Found",
+      robots: { index: false, follow: false },
+    };
+  }
 
   const articleUrl = `${BASE_URL}/news/${article.slug}`;
   const absoluteImage = toAbsoluteUrl(article.image);
   const authors = parseAuthors(article.author);
+  const isoPublished = new Date(article.publishedAt).toISOString();
 
   return {
     title: article.title,
     description: article.excerpt,
+    authors: authors.map((name) => ({ name, url: `${BASE_URL}/about#masthead` })),
     alternates: {
       canonical: articleUrl,
     },
     robots: {
       index: true,
       follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-      "max-video-preview": -1,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+        "max-video-preview": -1,
+      },
     },
     openGraph: {
-      title: article.title,
-      description: article.excerpt,
+      type: "article",
+      locale: "en_US",
       url: articleUrl,
       siteName: "NEXUS GLOBAL",
-      type: "article",
-      publishedTime: new Date(article.publishedAt).toISOString(),
-      modifiedTime: new Date(article.publishedAt).toISOString(),
+      title: article.title,
+      description: article.excerpt,
+      publishedTime: isoPublished,
+      modifiedTime: isoPublished,
       section: article.category,
       authors,
       images: [
@@ -95,6 +113,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     },
     twitter: {
       card: "summary_large_image",
+      site: "@NexusGlobalDail",
+      creator: "@NexusGlobalDail",
       title: article.title,
       description: article.excerpt,
       images: [absoluteImage],
@@ -198,16 +218,16 @@ export default async function ArticlePage({ params }: PageProps) {
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(newsArticleJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(newsArticleJsonLd) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbJsonLd) }}
       />
       {faqJsonLd && (
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: safeJsonLd(faqJsonLd) }}
         />
       )}
 
@@ -348,7 +368,7 @@ export default async function ArticlePage({ params }: PageProps) {
                 href="/about"
                 className="mt-4 inline-block w-full rounded-lg bg-white py-2 text-center text-xs font-bold text-zinc-900 transition hover:bg-red-600 hover:text-white"
               >
-                Editorial Standards & Masthead
+                Editorial Standards &amp; Masthead
               </Link>
             </div>
           </div>
