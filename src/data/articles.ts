@@ -935,5 +935,56 @@ export const ARTICLES: Article[] = [
       "A: Avengers: Secret Wars is scheduled to hit theaters on December 17, 2027."
     ]
   },
+    {
+    slug: "iran-accuses-us-arming-dissidents-500-weapons-seized-hormuz-2026",
+    title: "Tehran Claims Nearly 500 Smuggled Weapons Seized as U.S.-Iran War Intensifies in the Gulf",
+    excerpt: "Iran's Ministry of Intelligence claims it intercepted almost 500 weapons in a single month amid renewed accusations of U.S. covert support for dissidents, as tankers burn in the Strait of Hormuz and diplomats scramble for de-escalation.",
+    category: "World",
+    region: "Middle East & Africa",
+    author: "Marcus Vance & Elena Rostova",
+    location: "TEHRAN & WASHINGTON",
+    publishedAt: "2026-12-19T11:05:00Z",
+    readTime: "7 min read",
+    image: "/images/articles/iran-us-weapons-seizure-hormuz-2026.webp",
+    featured: true,
+    takeaways: [
+      "Iran's state broadcaster IRIB reports that the Ministry of Intelligence discovered and seized nearly 500 smuggled weapons over the past month, renewing accusations that Washington is arming domestic dissidents.",
+      "The latest Iranian claims have not been independently verified, though they follow President Donald Trump's April 2026 admission that the U.S. covertly armed protesters inside Iran prior to launching military strikes.",
+      "Tensions at sea escalated sharply as Iran's Revolutionary Guard Corps reported tankers on fire in the Strait of Hormuz after striking naval mines, while U.S. naval forces enforce a blockade on Iranian ports.",
+      "On the diplomatic and military fronts, the Trump administration moved to advance nearly $7 billion in offensive arms to Israel as foreign ministers from eight nations met in Berlin to urge Gulf de-escalation."
+    ],
+    content: [
+      "A fresh wave of accusations out of Tehran is adding fuel to an already volatile regional conflict. On Saturday, December 19, 2026, Iranian state media claimed security forces uncovered and seized nearly 500 smuggled weapons in the past month alone—pointing the finger squarely at the United States for allegedly continuing to arm anti-government insurgents inside the country.",
+      "The brief announcement from the Islamic Republic of Iran Broadcasting (IRIB) on X did not specify where the arms were intercepted or who was detained, and the figures have not been independently verified. Still, the claim lands at a tense moment, with fighting spilling across critical shipping lanes and diplomatic channels straining to keep the wider Middle East from plunging deeper into war.",
+      "## Why Tehran's Allegations Carry Extra Weight Right Now",
+      "For years, Iranian officials have routinely blamed foreign intelligence services for fueling domestic unrest. What makes this latest accusation harder for observers to dismiss outright is recent history.",
+      "Back in April 2026, U.S. President Donald Trump publicly acknowledged that Washington had covertly armed protesters inside Iran in the weeks leading up to direct American military strikes. Against that backdrop, Tehran is framing its internal security crackdown as part of a broader defensive battle against both external military pressure and internal subversion.",
+      "[IMAGE: /images/articles/strait-of-hormuz-tankers-2026.webp | Vessels anchored in the Strait of Hormuz, where attacks on commercial shipping and reports of naval mines have pushed global oil prices and insurance costs higher.]",
+      "### Burning Tankers and a Tightening Naval Blockade",
+      "Beyond the borders of Iran, the most immediate danger to the global economy remains the Strait of Hormuz. According to reports from Iran's Islamic Revolutionary Guard Corps (IRGC), multiple tankers caught fire after striking naval mines in the strategic waterway, though initial accounts differed on whether two or four vessels were hit.",
+      "The maritime clash comes as the U.S. enforces a sweeping naval blockade of Iranian ports and targets unauthorized ship-to-ship oil transfers. On Friday, Washington expanded its economic campaign, slapping new Iran-related sanctions on 12 companies across seven countries, four individuals, and one liquefied petroleum gas tanker—while simultaneously removing nine tankers and six firms from its sanctions list.",
+      "[BUTTON: Explore All Middle East & World Breaking News | /?category=World]",
+      "## Washington Moves on Arms While Berlin Pushes Diplomacy",
+      "While military and economic pressure mounts in the Gulf, global capitals are moving in starkly different directions:",
+      "- U.S. Arms Package for Israel: The Trump administration moved forward with nearly $7 billion in offensive weapons transfers to Israel despite pushback from several senior congressional Democrats. Trump also told reporters Friday that Washington needs a new defense bill to \"finish the job\" with Iran.",
+      "- Eight-Nation Talks in Berlin: Foreign ministers from Germany, France, Italy, Britain, Egypt, Pakistan, Saudi Arabia, and Turkey convened in Berlin to address maritime security, jointly calling for de-escalation and an immediate halt to attacks on commercial vessels and civilian infrastructure.",
+      "- Regional Spillover in Saudi Arabia: In a separate flashpoint, a Saudi-led coalition spokesperson reported that Yemen's Houthi forces struck a power plant in Jazan, Saudi Arabia. The Saudi energy ministry said the attack triggered a small fire with no injuries and limited service disruption.",
+      "- Calls for an Early 2027 Exit: British Foreign Secretary Ed Miliband urged Tehran to stop backing proxy attacks and firing on Hormuz shipping, calling for a diplomatic resolution to the war by early 2027—even as Qatar continues quiet mediation efforts between Washington and Tehran.",
+      "[IMAGE: /images/articles/berlin-diplomatic-talks-gulf-2026.webp | Foreign ministers from eight countries—including Germany, Britain, Saudi Arabia, Egypt, and Pakistan—urged restraint and safe passage through Gulf shipping lanes.]",
+      "### The Bigger Picture for Consumers and Global Trade",
+      "Inside Iran, energy shortages have already forced authorities to warn citizens about high gas consumption and extend online schooling. Outside the country, analysts warn that rising war-risk insurance premiums and persistent threats to Hormuz shipping lanes will keep crude oil transport costs elevated for as long as the blockade and mine incidents continue.",
+      "With no immediate ceasefire in sight, both the shadow war inside Iran and the high-stakes standoff at sea show little sign of cooling down heading into 2027.",
+      "[BUTTON: Read India vs. Sri Lanka 3rd ODI Live Coverage | /news/india-vs-sri-lanka-3rd-odi-decider-ahmedabad-2026]",
+      "## Frequently Asked Questions (Q&A)",
+      "Q: What did Iran accuse the United States of on December 19, 2026?",
+      "A: Iranian state broadcaster IRIB claimed the U.S. continues to arm insurgents inside Iran, alleging that the Ministry of Intelligence seized nearly 500 smuggled weapons over the past month.",
+      "Q: Have Iran's claims about the 500 seized weapons been independently verified?",
+      "A: No. Independent international news organizations have not been able to verify the seizure tally, and Iranian authorities did not release locations or arrest figures.",
+      "Q: What is currently happening in the Strait of Hormuz?",
+      "A: Iran's IRGC reported that tankers caught fire after hitting naval mines—with conflicting reports citing either two or four vessels—amid an ongoing U.S. naval blockade targeting Iranian ports and oil transfers.",
+      "Q: Which countries met in Berlin to discuss the Gulf crisis?",
+      "A: Foreign ministers from Germany, France, Italy, Britain, Egypt, Pakistan, Saudi Arabia, and Turkey gathered in Berlin to call for de-escalation and an end to strikes on commercial shipping and civilian sites."
+    ]
+  },
 
 ];
