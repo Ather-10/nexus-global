@@ -1,6 +1,6 @@
 // scripts/ping-indexnow.mjs
 const HOST = "nexus-global.chatherusman05.workers.dev";
-const KEY = "a8f4c92e71b34d069e5a2c8f104b7d39";
+const KEY = "6865fbed39021446bdeaac03ce51ad63";
 const KEY_LOCATION = `https://${HOST}/${KEY}.txt`;
 const SITEMAP_URL = `https://${HOST}/sitemap.xml`;
 
