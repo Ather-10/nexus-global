@@ -830,5 +830,58 @@ export const ARTICLES: Article[] = [
       "A: The matter is scheduled to be listed before the Special Criminal Court in Dublin on January 25."
     ]
   },
+    {
+    slug: "india-vs-sri-lanka-3rd-odi-decider-ahmedabad-2026",
+    title: "India vs. Sri Lanka 3rd ODI Decider Live: Bumrah Strikes Twice as Series Climax Unfolds in Ahmedabad",
+    excerpt: "India skipper Shubman Gill won the toss and opted to bowl first in the series-deciding third ODI at Narendra Modi Stadium, with Jasprit Bumrah claiming a double-wicket maiden to pull Sri Lanka back after a brisk opening stand.",
+    category: "Sports",
+    region: "Asia-Pacific",
+    author: "Marcus Vance & Elena Rostova",
+    location: "AHMEDABAD, INDIA",
+    publishedAt: "2026-12-19T10:26:00Z",
+    readTime: "6 min read",
+    image: "/images/articles/ind-vs-sl-3rd-odi-ahmedabad-2026.webp",
+    featured: true,
+    takeaways: [
+      "India won the toss and elected to field first in the series-deciding third ODI against Sri Lanka at the Narendra Modi Stadium in Ahmedabad on Saturday, December 19, 2026.",
+      "Sri Lanka opened strongly with a 70-run partnership before Ravindra Jadeja dismissed Kamindu Mendis (20) and Jasprit Bumrah produced a double-wicket maiden to reduce the visitors from 95/1 to 95/3.",
+      "The three-match ODI series is locked at 1-1 after Sri Lanka won the opener in Visakhapatnam by six wickets and India stormed back in Bengaluru with a 96-run victory powered by Rohit Sharma's 179.",
+      "India retained an unchanged playing XI from Bengaluru, while Sri Lanka brought Kamindu Mendis back into the lineup as both teams chase the bilateral series trophy."
+    ],
+    content: [
+      "The three-match One-Day International series between India and Sri Lanka has reached a dramatic climax at the Narendra Modi Stadium in Ahmedabad, with both sides battling for the trophy after splitting the opening two fixtures.",
+      "India captain Shubman Gill won the toss on Saturday afternoon, December 19, 2026, and elected to bowl first on a surface offering early bounce and subtle turn for the spinners. India opted to remain unchanged from the XI that secured victory in Bengaluru, while Sri Lanka recalled Kamindu Mendis to bolster the top order.",
+      "After an energetic start from the visitors, India clawed back momentum through disciplined middle-over bowling—sparked by veteran all-rounder Ravindra Jadeja and a devastating double-wicket maiden from local spearhead Jasprit Bumrah.",
+      "## Strong Opening Stand Meets Jadeja and Bumrah Breakthrough",
+      "Sri Lanka's openers navigated the initial powerplay with confidence, reaching 63 without loss after 10 overs as Pathum Nissanka punished anything short and Kamindu Mendis kept the scoreboard ticking. Turning to spin early paid off for Gill when Jadeja struck in the 13th over.",
+      "### Bumrah's Double-Wicket Maiden Turns the Tide",
+      "Although Pathum Nissanka brought up his 20th ODI half-century off 56 balls, the momentum swung sharply in the 19th over. Returning for a second spell with a slightly older ball, Jasprit Bumrah removed Nissanka before dismissing Pavan Rathnayake for a duck on a catch by Shubman Gill at mid-on, turning 95/1 into 95/3 in a matter of deliveries.",
+      "[IMAGE: /images/articles/narendra-modi-stadium-ahmedabad-odi-2026.webp | Narendra Modi Stadium in Ahmedabad, host venue for the series-deciding third ODI between India and Sri Lanka on December 19, 2026.]",
+      "### Confirmed Playing XIs for the Decider",
+      "- India: Rohit Sharma, Shubman Gill (c), Virat Kohli, Ishan Kishan, KL Rahul (wk), Washington Sundar, Nitish Kumar Reddy, Ravindra Jadeja, Gurnoor Brar, Mohammed Siraj, Jasprit Bumrah.",
+      "- Sri Lanka: Pathum Nissanka, Kamindu Mendis, Kusal Mendis (c/wk), Pavan Rathnayake, Janith Liyanage, Dasun Shanaka, Wanindu Hasaranga, Dunith Wellalage, Dushmantha Chameera, Asitha Fernando, Dilshan Madushanka.",
+      "- Key Innings Context: Sri Lanka steadied through Kusal Mendis and Janith Liyanage past the 125-run mark in the 26th over, aiming to push toward a competitive total near 280.",
+      "[BUTTON: Explore All Asia-Pacific & Sports Coverage | /?category=Sports]",
+      "## Road to the Ahmedabad Finale",
+      "Saturday's clash concludes an entertaining three-match ODI contest that has showcased high-scoring batting and sharp tactical adjustments from both camps.",
+      "In the second ODI in Bengaluru, Rohit Sharma struck a commanding 179 off 122 deliveries to propel India to 397/8 before the hosts bowled Sri Lanka out for 301, sealing a 96-run win to level the series 1-1.",
+      "[IMAGE: /images/articles/ind-vs-sl-series-trophy-context-2026.webp | India and Sri Lanka are tied 1-1 heading into the final ODI decider in Ahmedabad.]",
+      "### What Is at Stake Next",
+      "With the bilateral ODI series trophy on the line, both sides face a tight turnaround ahead of the next phase of the tour:",
+      "- Historic Opportunity: Sri Lanka are chasing a rare bilateral ODI series victory on Indian soil after pushing the hosts to a final-game decider.",
+      "- Surface Factor: With the pitch slowing down and offering occasional grip, India's bowlers will look to restrict Sri Lanka's middle order through the final 20 overs before chasing under lights.",
+      "- Momentum Ahead: Both squads will carry the confidence—or lessons—from Ahmedabad directly into the remainder of the international white-ball schedule.",
+      "[BUTTON: Read Ireland Special Criminal Court Coverage | /news/ireland-law-student-charged-ira-membership-special-criminal-court-2026]",
+      "## Frequently Asked Questions (Q&A)",
+      "Q: Who won the toss in the India vs. Sri Lanka 3rd ODI?",
+      "A: India captain Shubman Gill won the toss and elected to bowl first at the Narendra Modi Stadium in Ahmedabad on Saturday, December 19, 2026.",
+      "Q: What is the current series score between India and Sri Lanka?",
+      "A: The three-match ODI series is tied 1-1. Sri Lanka won the opening ODI in Visakhapatnam by six wickets, and India bounced back in Bengaluru to win the second ODI by 96 runs.",
+      "Q: How did India pull momentum back in the first innings?",
+      "A: Ravindra Jadeja dismissed Kamindu Mendis to break the 70-run opening stand, and Jasprit Bumrah followed up with a double-wicket maiden in the 19th over to leave Sri Lanka at 95/3.",
+      "Q: Did India make any changes to their playing XI?",
+      "A: No, India retained the exact same playing XI that won the second ODI in Bengaluru, while Sri Lanka brought Kamindu Mendis back into their side."
+    ]
+  },
 
 ];
