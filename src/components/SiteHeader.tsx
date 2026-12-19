@@ -14,6 +14,7 @@ const CATEGORIES = [
   "Health",
   "Sports",
   "Culture",
+  "Entertainment",
 ] as const;
 
 const REGIONS = [

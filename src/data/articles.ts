@@ -2,7 +2,7 @@ export interface Article {
   slug: string;
   title: string;
   excerpt: string;
-  category: "World" | "Tech" | "Business" | "Science" | "Health" | "Sports" | "Culture";
+  category: "World" | "Tech" | "Business" | "Science" | "Health" | "Sports" | "Culture" | "Entertainment";
   region: "Americas" | "Europe" | "Asia-Pacific" | "Middle East & Africa";
   author: string;
   location: string;
@@ -881,6 +881,58 @@ export const ARTICLES: Article[] = [
       "A: Ravindra Jadeja dismissed Kamindu Mendis to break the 70-run opening stand, and Jasprit Bumrah followed up with a double-wicket maiden in the 19th over to leave Sri Lanka at 95/3.",
       "Q: Did India make any changes to their playing XI?",
       "A: No, India retained the exact same playing XI that won the second ODI in Bengaluru, while Sri Lanka brought Kamindu Mendis back into their side."
+    ]
+  },
+   {
+    slug: "avengers-doomsday-post-credits-scenes-explained-secret-wars-2026",
+    title: "Avengers: Doomsday Post-Credits Scenes Explained: Red Hulks, Tony Stark Variant & Infinity Vision Controversy",
+    excerpt: "Marvel's Avengers: Doomsday features a poignant mid-credits tribute to Patrick Stewart, a shocking Tony Stark coda on Battleworld, and a brief Red Hulk post-credits scene restricted exclusively to Infinity Vision screenings.",
+    category: "Entertainment",
+    region: "Americas",
+    author: "Marcus Vance & Elena Rostova",
+    location: "LOS ANGELES, USA",
+    publishedAt: "2026-12-19T10:40:00Z",
+    readTime: "6 min read",
+    image: "/images/articles/avengers-doomsday-post-credits-2026.webp",
+    featured: true,
+    takeaways: [
+      "Avengers: Doomsday includes a mid-credits tribute card honoring the late Patrick Stewart, who made his final on-screen appearance as Professor Charles Xavier.",
+      "A coda tied to the film's cold open reveals a Stark Solutions ship crash-landing on Doctor Doom's newly created Battleworld, carrying a surviving Tony Stark variant played by Robert Downey Jr.",
+      "The final post-credits scene—a roughly three-second tease showing armored, feral Red Hulks riding red T-Rex-like dinosaurs—is exclusively shown in Disney's 'Infinity Vision' designated screenings.",
+      "Audiences attending standard screenings missed the final stinger, sparking widespread backlash over ticket transparency and a viral DIY paper-puppet recreation from a New York cinema."
+    ],
+    content: [
+      "Marvel Studios' blockbuster event film Avengers: Doomsday has arrived in theaters worldwide, delivering a massive shake-up to the Multiverse Saga—along with one of the most talked-about and controversial post-credits rollouts in MCU history.",
+      "Directed by Joe and Anthony Russo and starring Robert Downey Jr. as Doctor Doom, Doomsday follows standard Marvel tradition by encouraging audiences to remain in their seats once the credits roll. However, what viewers actually see depends on whether they purchased a ticket for a standard showing or one of Disney's designated Infinity Vision screenings.",
+      "*(Spoiler Warning: The following breakdown contains major plot spoilers for the ending and post-credits sequences of Avengers: Doomsday.)*",
+      "## The Mid-Credits Tribute and Tony Stark Coda",
+      "Before diving into teasers for next year's Avengers: Secret Wars, Doomsday pauses for a quiet, emotional farewell to a franchise icon.",
+      "### Honoring Patrick Stewart's Final Performance",
+      "The mid-credits interlude is not a story teaser, but a title card paying tribute to the late Sir Patrick Stewart, whose portrayal of Professor Charles Xavier spanned more than two decades across nine films. Marking his final on-screen performance following his passing weeks before the film's release, the dedication honors him with the words: 'Our Professor. Our Captain. Our Friend.'",
+      "[IMAGE: /images/articles/avengers-doomsday-battleworld-2026.webp | Doctor Doom reshapes the multiverse into Battleworld, setting the stage for Avengers: Secret Wars in December 2027.]",
+      "### The Return of a Tony Stark Variant",
+      "Paying off the film's opening sequence—where a lone vessel hurtle into space sending out an unanswered distress call—the finale reveals that the ship belongs to 'Stark Solutions' rather than Stark Industries. Crash-landing on Doctor Doom's newly formed patchwork planet of Battleworld, the pod opens to reveal a Tony Stark variant played by Robert Downey Jr.",
+      "Having previously learned from Doom that he eliminated 'thousands' of multiverse Iron Man variants, the arrival of this surviving Tony Stark immediately establishes a major wildcard heading into Secret Wars.",
+      "[BUTTON: Explore All Entertainment & Pop Culture News | /?category=Entertainment]",
+      "## The 'Infinity Vision' Post-Credits Scene Explained",
+      "The true final post-credits stinger lasts roughly three seconds—and is the source of intense debate among moviegoers.",
+      "- Exclusive to Infinity Vision: Disney confirmed that the final post-credits scene only plays in Infinity Vision screenings—formats meeting specific sound and brightness specifications—leaving standard ticket holders without the clip.",
+      "- Red Hulks on Dinosaurs: The scene depicts armored, feral Red Hulks riding giant red T-Rex-like dinosaurs across a territory of Battleworld, echoing Jonathan Hickman's 2015 Secret Wars comics where a tribe of Red Hulks occupies the domain of Greenland.",
+      "- Connection to Secret Wars: With Steve Rogers last seen reborn as a fighter in Doom's arena pits, the clip hints at the savage, Mad Max-style threats awaiting heroes when Avengers: Secret Wars arrives on December 17, 2027.",
+      "- Viral Backlash & DIY Recreation: Frustrated fans took to social media after discovering the scene was withheld from regular tickets without clear advance notice, prompting Crown City Cinemas in Cortland, New York, to go viral with a humorous paper-stick-puppet recreation of the missing scene.",
+      "[IMAGE: /images/articles/avengers-doomsday-infinity-vision-theater-2026.webp | Audiences attending non-Infinity Vision screenings missed the final Red Hulk post-credits stinger, sparking widespread online debate.]",
+      "### What It Means for Avengers: Secret Wars",
+      "With Battleworld now established as a single reality ruled by God Emperor Doom—and a surviving Tony Stark variant on the ground alongside feral Red Hulks—the stage is set for an all-out multiversal war next December.",
+      "[BUTTON: Read India vs. Sri Lanka 3rd ODI Live Coverage | /news/india-vs-sri-lanka-3rd-odi-decider-ahmedabad-2026]",
+      "## Frequently Asked Questions (Q&A)",
+      "Q: How many post-credits scenes does Avengers: Doomsday have?",
+      "A: Avengers: Doomsday features a mid-credits tribute card honoring the late Patrick Stewart and a short final post-credits scene lasting about three seconds—though the final scene only plays in Infinity Vision screenings.",
+      "Q: Why didn't my theater show the final Avengers: Doomsday post-credits scene?",
+      "A: Disney restricted the final Red Hulk post-credits stinger exclusively to Infinity Vision designated screenings that meet specific technical requirements for brightness and sound. Standard screenings omit the final clip.",
+      "Q: What happens in the Avengers: Doomsday post-credits scene?",
+      "A: The clip shows a group of feral, armored Red Hulks riding giant red dinosaurs across Battleworld, setting up the chaotic, patchwork-world conflict expected in Avengers: Secret Wars.",
+      "Q: When does Avengers: Secret Wars release in theaters?",
+      "A: Avengers: Secret Wars is scheduled to hit theaters on December 17, 2027."
     ]
   },
 
